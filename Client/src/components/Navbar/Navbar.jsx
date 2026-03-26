@@ -6,7 +6,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="w-full bg-white/70 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 font-poppins">
+    <nav className="w-full bg-white border-b border-gray-200 sticky top-0 z-50 font-poppins">
       <div className="max-w-[1400px] mx-auto px-4 lg:px-12 flex items-center justify-start gap-20 h-16">
         {/* LOGO */}
         <div className="flex items-center">
