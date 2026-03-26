@@ -1,77 +1,45 @@
-// import { createContext, useState, useContext, useEffect } from "react";
-// import { supabase } from "../SuperbaseClient";
-// const AuthContext = createContext();
+import { createContext, useContext, useEffect, useState } from "react";
 
-// export const AuthContextProvider = ({ children }) => {
-//   const [session, setSession] = useState(null);
-//   const signUpUser = async (email, password, username) => {
-//     const { data, error } = await supabase.auth.signUp({
-//       email: email,
-//       password: password,
-//       options: {
-//         data: {
-//           username: username,
-//         },
-//       },
-//     });
+const AuthContext = createContext();
 
-//     if (error) {
-//       return { success: false, error: error.message };
-//     }
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
 
-//     return { success: true, data };
-//   };
+  // 🔥 check user from backend
+  const checkAuth = async () => {
+    try {
+      const res = await fetch("http://localhost:9000/api/auth/me", {
+        credentials: "include",
+      });
 
-//   const signInUser = async (email, password) => {
-//     try {
-//       const { data, error } = await supabase.auth.signInWithPassword({
-//         email,
-//         password,
-//       });
+      const data = await res.json();
 
-//       if (error) {
-//         return { success: false, error: error.message };
-//       }
+      if (!data.error) {
+        setUser(data.user);
+      }
+    } catch (err) {
+      setUser(null);
+    }
+  };
 
-//       return { success: true, data };
-//     } catch (error) {
-//       return { success: false, error: error.message };
-//     }
-//   };
+  useEffect(() => {
+    checkAuth();
+  }, []);
 
-//   useEffect(() => {
-//     supabase.auth.getSession().then(({ data: { session } }) => {
-//       setSession(session);
-//     });
+  const logout = async () => {
+    await fetch("http://localhost:9000/api/auth/logout", {
+      method: "POST",
+      credentials: "include",
+    });
 
-//     const { data: listener } = supabase.auth.onAuthStateChange(
-//       (_event, session) => {
-//         setSession(session);
-//       },
-//     );
+    setUser(null);
+  };
 
-//     return () => {
-//       listener.subscription.unsubscribe();
-//     };
-//   }, []);
+  return (
+    <AuthContext.Provider value={{ user, setUser, logout, checkAuth }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
 
-//   const signOutUser = async () => {
-//     const { error } = await supabase.auth.signOut();
-
-//     if (error) {
-//       console.error("there was an error", error);
-//     }
-//   };
-
-//   return (
-//     <AuthContext.Provider
-//       value={{ session, signUpUser, signOutUser, signInUser }}
-//     >
-//       {children}
-//     </AuthContext.Provider>
-//   );
-// };
-
-// export const UserAuth = () => {
-//   return useContext(AuthContext);
-// };
+export const useAuth = () => useContext(AuthContext);

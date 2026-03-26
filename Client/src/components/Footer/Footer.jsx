@@ -36,7 +36,6 @@ function Footer() {
           </ul>
         </div>
 
-        {/* FEATURES */}
         <div className="text-center sm:text-left">
           <h3 className="font-semibold mb-4 text-lg sm:text-xl lg:text-2xl">
             Features
@@ -58,7 +57,6 @@ function Footer() {
           </ul>
         </div>
 
-        {/* SOCIAL */}
         <div className="text-center sm:text-left">
           <h3 className="font-semibold mb-4 text-lg sm:text-xl lg:text-2xl">
             Connect
@@ -89,10 +87,8 @@ function Footer() {
         </div>
       </div>
 
-      {/* DIVIDER */}
       <div className="max-w-7xl mx-auto border-t"></div>
 
-      {/* BOTTOM */}
       <div className="text-center text-sm sm:text-base lg:text-lg text-gray-500 py-4 sm:py-6">
         © {new Date().getFullYear()} AIvora. All rights reserved.
       </div>

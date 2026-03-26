@@ -1,4 +1,3 @@
-import React from "react";
 import heroImg from "../../assets/home/HomeBg.png";
 import HowItWorks from "./HowItWorks";
 import WhyAIvora from "./WhyAIvora";
@@ -44,9 +43,8 @@ function Home() {
 
       <HowItWorks />
 
-      {/* FEATURES */}
       <WhyAIvora />
-      {/* CTA */}
+
       <section className="py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-2xl sm:text-3xl font-semibold mb-4">
