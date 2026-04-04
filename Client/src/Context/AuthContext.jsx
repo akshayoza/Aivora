@@ -5,7 +5,6 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
-  // 🔥 check user from backend
   const checkAuth = async () => {
     try {
       const res = await fetch("http://localhost:9000/api/auth/me", {

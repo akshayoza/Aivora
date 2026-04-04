@@ -3,7 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import authRouter from "./routes/authRoutes.js";
 import cookieParser from "cookie-parser";
-
+import resumeRoutes from "./routes/resumeRoutes.js";
 dotenv.config();
 
 const app = express();
@@ -27,5 +27,6 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api", resumeRoutes);
 
 app.listen(PORT, () => console.log(`Server running on ${PORT}`));

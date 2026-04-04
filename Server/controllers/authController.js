@@ -60,16 +60,13 @@ export const login = async (req, res) => {
 export const getMe = async (req, res) => {
   const token = req.cookies?.token;
 
-  // ❌ No token
   if (!token) {
     return res.status(401).json({ error: "Not authenticated" });
   }
 
   try {
-    // ✅ Verify token
     const decoded = jwt.verify(token, "SECRET_KEY");
 
-    // ✅ Fetch latest user data from DB
     const { data: profile, error } = await supabase
       .from("profiles")
       .select("id, email, username")
@@ -80,7 +77,6 @@ export const getMe = async (req, res) => {
       return res.status(404).json({ error: "User not found" });
     }
 
-    // ✅ Send clean user data
     res.json({
       user: profile,
     });

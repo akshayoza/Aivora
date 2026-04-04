@@ -2,7 +2,31 @@ import heroImg from "../../assets/home/HomeBg.png";
 import HowItWorks from "./HowItWorks";
 import WhyAIvora from "./WhyAIvora";
 import Footer from "../../components/Footer/Footer";
+import { useState } from "react";
+import axios from "axios";
 function Home() {
+  const [file, setFile] = useState(null);
+  const [result, setResult] = useState(null);
+  const handleUpload = async () => {
+    if (!file) {
+      alert("Please select a resume first");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("resume", file);
+
+    try {
+      const res = await axios.post(
+        "http://localhost:9000/api/upload",
+        formData,
+      );
+      // console.log(res.data);
+      setResult(res.data.analysis);
+    } catch (err) {
+      console.error(err);
+    }
+  };
   return (
     <div className="font-poppins text-gray-800">
       {/* HERO */}
@@ -20,7 +44,17 @@ function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <button className="px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx"
+                onChange={(e) => setFile(e.target.files[0])}
+                className="border p-2 rounded"
+              />
+
+              <button
+                onClick={handleUpload}
+                className="px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition"
+              >
                 Upload Resume
               </button>
 
@@ -28,6 +62,9 @@ function Home() {
                 Learn More
               </button>
             </div>
+            <button className="px-6 py-3 border border-gray-300 rounded-full hover:bg-gray-100 transition">
+              Learn More
+            </button>
           </div>
 
           {/* RIGHT IMAGE */}
@@ -60,6 +97,53 @@ function Home() {
           </button>
         </div>
       </section>
+      {result && (
+        <section className="py-16 bg-gray-100">
+          <div className="max-w-6xl mx-auto px-4 space-y-6">
+            {/* SCORE */}
+            <div className="p-6 bg-blue-50 rounded-xl text-center">
+              <h2 className="text-2xl font-bold">
+                Resume Score: {result.score}/100
+              </h2>
+            </div>
+
+            {/* SKILLS */}
+            <div className="p-6 bg-white shadow rounded-xl">
+              <h3 className="font-semibold mb-3">Skills</h3>
+              <div className="flex flex-wrap gap-2">
+                {result.skills?.map((s, i) => (
+                  <span
+                    key={i}
+                    className="px-3 py-1 bg-blue-100 rounded-full text-sm"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* SUGGESTIONS */}
+            <div className="p-6 bg-white shadow rounded-xl">
+              <h3 className="font-semibold mb-3">Suggestions</h3>
+              <ul className="list-disc pl-5">
+                {result.suggestions?.map((s, i) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
+            </div>
+
+            {/* JOB ROLES */}
+            <div className="p-6 bg-white shadow rounded-xl">
+              <h3 className="font-semibold mb-3">Best Job Roles</h3>
+              <ul>
+                {result.job_roles?.map((j, i) => (
+                  <li key={i}>🚀 {j}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
       <Footer />
     </div>
   );
